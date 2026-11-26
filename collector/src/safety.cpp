@@ -2,7 +2,7 @@
 
 #include <regex>
 
-namespace ql {
+namespace plantrace {
 
 bool is_safe_select(const std::string &sql) {
   std::string s = std::regex_replace(sql, std::regex(R"(/\*.*?\*/)"), " ");
@@ -18,4 +18,4 @@ bool is_safe_select(const std::string &sql) {
   return true;
 }
 
-} // namespace ql
+} // namespace plantrace

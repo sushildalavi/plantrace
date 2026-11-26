@@ -5,7 +5,6 @@ import type {
   PlacementSimulation,
   PlacementSimulationRequest,
   PlanDetail,
-  PlanSummary,
   QueryDetail,
   QueryDiagnostics,
   QuerySummary,
@@ -42,8 +41,6 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  health: () => request<{ status: string; db: string }>("/health"),
-
   queries: (params?: {
     limit?: number;
     offset?: number;
@@ -62,9 +59,6 @@ export const api = {
   metrics: (fid: string, limit = 200) =>
     request<MetricPoint[]>(`/api/queries/${fid}/metrics${qs({ limit })}`),
 
-  plans: (fid: string, limit = 20) =>
-    request<PlanSummary[]>(`/api/queries/${fid}/plans${qs({ limit })}`),
-
   latestPlan: (fid: string) =>
     request<PlanDetail>(`/api/queries/${fid}/plans/latest`),
 
@@ -73,9 +67,6 @@ export const api = {
     limit?: number;
     offset?: number;
   }) => request<Page<RegressionListItem>>(`/api/regressions${qs(params)}`),
-
-  regression: (rid: string) =>
-    request<RegressionListItem>(`/api/regressions/${rid}`),
 
   collect: () =>
     request<CollectResult>("/api/collect/run", { method: "POST" }),

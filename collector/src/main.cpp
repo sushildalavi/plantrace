@@ -30,8 +30,8 @@ std::string utc_now_iso() {
   return buf;
 }
 
-std::vector<ql::QueryRow> read_pg_stat(const std::string &conn_str, double min_mean_ms) {
-  std::vector<ql::QueryRow> out;
+std::vector<plantrace::QueryRow> read_pg_stat(const std::string &conn_str, double min_mean_ms) {
+  std::vector<plantrace::QueryRow> out;
   pqxx::connection c(conn_str);
   pqxx::read_transaction tx(c);
   pqxx::result r = tx.exec_params(
@@ -47,7 +47,7 @@ ORDER BY mean_exec_time DESC
       min_mean_ms);
 
   for (const auto &row : r) {
-    ql::QueryRow qr;
+    plantrace::QueryRow qr;
     qr.query = row["query"].c_str();
     qr.calls = row["calls"].as<long long>(0);
     qr.total_exec_time_ms = row["total_exec_time"].as<double>(0.0);
@@ -104,10 +104,10 @@ int main(int argc, char **argv) {
   try {
     auto rows = read_pg_stat(dsn, min_mean_ms);
     for (const auto &r : rows) {
-      std::string norm = ql::normalize_sql(r.query);
-      std::string fp = ql::sha256_hex(norm);
-      std::string vec_op = ql::detect_vector_operator(norm);
-      auto explain = ql::run_explain_json(dsn, r.query, explain_timeout_ms);
+      std::string norm = plantrace::normalize_sql(r.query);
+      std::string fp = plantrace::sha256_hex(norm);
+      std::string vec_op = plantrace::detect_vector_operator(norm);
+      auto explain = plantrace::run_explain_json(dsn, r.query, explain_timeout_ms);
 
       plantrace::telemetry::v1::QueryTelemetryEvent evt;
       evt.set_database_name("plantrace");

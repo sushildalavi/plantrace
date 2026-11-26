@@ -2,7 +2,7 @@
 
 #include <pqxx/pqxx>
 
-namespace ql {
+namespace plantrace {
 
 std::optional<std::string> run_explain_json(
     const std::string &conn_str,
@@ -22,4 +22,4 @@ std::optional<std::string> run_explain_json(
   }
 }
 
-} // namespace ql
+} // namespace plantrace

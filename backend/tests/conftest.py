@@ -1,7 +1,7 @@
 """Session-scoped Postgres container via testcontainers.
 
-Starts Postgres 16 with pg_stat_statements enabled.  Integration tests are
-skipped automatically when Docker is not reachable.
+Starts Postgres 16 with pg_stat_statements enabled. Tests that use these
+fixtures require a reachable Docker daemon.
 """
 
 from __future__ import annotations
@@ -17,20 +17,6 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.orm import Session
 
 HERE = Path(__file__).parent.parent  # backend/
-
-# ---------------------------------------------------------------------------
-# Docker guard
-# ---------------------------------------------------------------------------
-try:
-    import docker as _docker
-
-    _docker.from_env().ping()
-    _DOCKER_OK = True
-except Exception:
-    _DOCKER_OK = False
-
-skip_no_docker = pytest.mark.skipif(not _DOCKER_OK, reason="Docker not reachable")
-
 
 # ---------------------------------------------------------------------------
 # Fixtures

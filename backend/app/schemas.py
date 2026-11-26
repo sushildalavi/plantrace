@@ -160,11 +160,6 @@ class ReportResult(BaseModel):
     findings: dict[str, Any]
 
 
-class HealthOut(BaseModel):
-    status: str
-    db: str = Field(default="ok")
-
-
 class CollectorStatusOut(ORMBase):
     service_id: str
     environment: str
@@ -218,6 +213,14 @@ class PlacementComparisonOut(BaseModel):
     migration_cost: float
     hotspot_reduction: float
     p95_decision_latency_ms: float
+    placement_score_before: float
+    placement_score_after: float
+    regional_utilization_before: float
+    regional_utilization_after: float
+    tenant_skew_before: float
+    tenant_skew_after: float
+    capacity_headroom_before: float
+    capacity_headroom_after: float
 
 
 class PlacementAlgorithmOut(BaseModel):

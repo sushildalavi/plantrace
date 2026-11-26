@@ -8,7 +8,6 @@ telemetry_persist_failures_total = Counter(
     "plantrace_telemetry_persist_failures_total",
     "Failed telemetry persistence attempts",
 )
-plantrace_persistence_failures_total = telemetry_persist_failures_total
 duplicate_events_total = Counter(
     "plantrace_duplicate_events_total",
     "Duplicate telemetry events skipped by idempotency key",

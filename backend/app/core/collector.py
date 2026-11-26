@@ -130,7 +130,7 @@ def _run_explain(
             # Pass '1' as the default value for every parameter (integer literal
             # is coerced by Postgres; the planner uses table stats regardless)
             params_str = ", ".join(["1"] * max_n)
-            plan_name = f"ql_{abs(hash(sql)) % 99999:05d}"
+            plan_name = f"plantrace_{abs(hash(sql)) % 99999:05d}"
 
             with session.begin_nested():
                 session.execute(text(f"SET LOCAL statement_timeout = '{timeout_ms}ms'"))

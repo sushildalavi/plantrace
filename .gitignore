@@ -38,8 +38,14 @@ collector/build/
 *.sql.bak
 pgdata/
 
-# screenshots tooling — only the .mjs and PNGs are tracked
-docs/screenshots/package.json
-docs/screenshots/package-lock.json
-docs/screenshots/node_modules/
-backend/benchmark_results/
+# benchmark and evaluation output
+benchmark_results/
+benchmarks/
+
+# credentials
+*.pem
+*.key
+
+# local assistant instructions
+CLAUDE.md
+AGENTS.md

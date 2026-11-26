@@ -69,12 +69,6 @@ class _NarrativeState:
     remediation_priority: str = "p2"
 
 
-def _plan_shapes(bundle: EvidenceBundle) -> tuple[str | None, str | None]:
-    prev = bundle.previous_plan.top_node_type if bundle.previous_plan else None
-    curr = bundle.latest_plan.top_node_type if bundle.latest_plan else None
-    return prev, curr
-
-
 def _fingerprint_summary(bundle: EvidenceBundle) -> str:
     query = bundle.fingerprint.normalized_query.strip().replace("\n", " ")
     preview = query[:180]
@@ -336,12 +330,10 @@ def build_heuristic_report(
     if not narrative.root_cause:
         narrative.root_cause = likely_causes[0] if likely_causes else "The available telemetry does not isolate a single dominant cause."
 
-    prev_shape, curr_shape = _plan_shapes(bundle)
     explain_diff = _explain_diff(bundle)
     index_rec = _index_recommendation(bundle)
-    rewrite = _rewrite_for_vector(bundle) if index_rec and index_rec.operator_class else _rewrite_for_seq_scan(bundle)
-    if index_rec and index_rec.operator_class and ("vector" in index_rec.operator_class or "<->" in bundle.fingerprint.normalized_query):
-        rewrite = _rewrite_for_vector(bundle)
+    is_vector = index_rec is not None and "vector" in (index_rec.operator_class or "")
+    rewrite = _rewrite_for_vector(bundle) if is_vector else _rewrite_for_seq_scan(bundle)
 
     summary_parts: list[str] = []
     if trend_text:
