@@ -13,7 +13,7 @@ def _load(name: str):
 
 
 def test_explain_parser_detects_seq_scan():
-    parsed = parse_explain(_load("explain_seq_scan.json"))
+    parsed = parse_explain(_load("explainSeqScan.json"))
     assert parsed.top_node_type == "Seq Scan"
     assert parsed.uses_seq_scan is True
     assert parsed.uses_index_scan is False
@@ -26,14 +26,14 @@ def test_explain_parser_detects_seq_scan():
 
 
 def test_explain_parser_detects_index_scan():
-    parsed = parse_explain(_load("explain_index_scan.json"))
+    parsed = parse_explain(_load("explainIndexScan.json"))
     assert parsed.top_node_type == "Index Scan"
     assert parsed.uses_index_scan is True
     assert parsed.uses_seq_scan is False
 
 
 def test_explain_parser_handles_nested_loop():
-    parsed = parse_explain(_load("explain_nested_loop.json"))
+    parsed = parse_explain(_load("explainNestedLoop.json"))
     assert parsed.top_node_type == "Nested Loop"
     assert parsed.uses_seq_scan is True
     assert parsed.uses_index_scan is True

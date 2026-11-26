@@ -4,7 +4,7 @@
 #include <iomanip>
 #include <sstream>
 
-namespace ql {
+namespace plantrace {
 
 std::string sha256_hex(const std::string &input) {
   unsigned char digest[SHA256_DIGEST_LENGTH];
@@ -16,4 +16,4 @@ std::string sha256_hex(const std::string &input) {
   return oss.str();
 }
 
-} // namespace ql
+} // namespace plantrace

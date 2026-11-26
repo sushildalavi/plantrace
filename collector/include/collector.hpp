@@ -3,7 +3,7 @@
 #include <optional>
 #include <string>
 
-namespace ql {
+namespace plantrace {
 
 struct QueryRow {
   std::string query;
@@ -26,4 +26,4 @@ std::optional<std::string> run_explain_json(
     const std::string &sql,
     int timeout_ms);
 
-} // namespace ql
+} // namespace plantrace

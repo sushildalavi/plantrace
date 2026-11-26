@@ -32,17 +32,17 @@ export const landingDemo = {
     "React",
     "Prometheus / Grafana",
   ],
-  validation: [
-    { label: "Backend tests", value: "69 passed" },
-    { label: "Ruff", value: "passed" },
-    { label: "Frontend build", value: "passed" },
-    { label: "Compose config", value: "passed" },
-    { label: "Alembic", value: "validated" },
-    { label: "Collector init", value: "validated" },
+  checks: [
+    { label: "Backend", value: "ruff and pytest" },
+    { label: "Collector", value: "CMake build" },
+    { label: "Frontend", value: "tsc and Vite build" },
+    { label: "Compose", value: "config check" },
   ],
+  // Local runs of backend/app/bench/telemetry_benchmark.py on 27 May 2026 (commit 1f4689a).
+  // Producer rate is how fast events were published, not how fast they were stored.
   benchmarkProof: [
-    { events: "10K", throughput: "7,998.27 events/sec", p95: "31,586.53 ms", dlq: 0, persistenceFailures: 0 },
-    { events: "50K", throughput: "9,067.61 events/sec", p95: "160,425.76 ms", dlq: 0, persistenceFailures: 0 },
-    { events: "100K", throughput: "8,938.52 events/sec", p95: "327,040.64 ms", dlq: 0, persistenceFailures: 0 },
+    { events: "10K", producerRate: "7,998 events/sec", drain: "34 s", p95: "31.6 s", dlq: 0, persistenceFailures: 0 },
+    { events: "50K", producerRate: "9,068 events/sec", drain: "169 s", p95: "160.4 s", dlq: 0, persistenceFailures: 0 },
+    { events: "100K", producerRate: "8,939 events/sec", drain: "345 s", p95: "327.0 s", dlq: 0, persistenceFailures: 0 },
   ],
 };

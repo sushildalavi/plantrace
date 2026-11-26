@@ -9,6 +9,7 @@ from app.core.placement import (
     run_algorithm,
     simulate_placement,
 )
+from app.schemas import PlacementSimulationOut
 
 
 def _tenant(i: int) -> TenantWorkload:
@@ -80,3 +81,12 @@ def test_synthetic_telemetry_uses_fingerprints():
     assert len(telemetry) == 3
     assert all(sample.sql_fingerprint for sample in telemetry)
     assert all("?" in sample.normalized_sql for sample in telemetry)
+
+
+def test_api_schema_keeps_every_comparison_metric():
+    out = simulate_placement(seed=11, tenants=12, regions=2, clusters_per_region=2, nodes_per_cluster=2)
+
+    served = PlacementSimulationOut.model_validate(out).model_dump()
+
+    for raw, kept in zip(out["algorithms"], served["algorithms"], strict=True):
+        assert kept["comparison"] == raw["comparison"]

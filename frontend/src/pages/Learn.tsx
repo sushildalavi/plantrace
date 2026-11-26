@@ -160,15 +160,15 @@ export function Learn() {
           <div className="rounded-2xl border border-edge bg-panel-2/60 p-4">
             <p className="text-2xs uppercase tracking-widest text-muted font-mono">validation</p>
             <p className="mt-2 text-sm text-secondary leading-relaxed">
-              See the landing page validation cards for the current verified local checks.
+              Run make test and the commands in the README.
             </p>
           </div>
         </div>
       </Section>
 
-      <Section icon={BarChart3} title="Validation snapshot" hint="the repo checks that back the public claims">
+      <Section icon={BarChart3} title="Checks" hint="what the CI workflow runs">
         <div className="grid gap-3 p-5 md:grid-cols-2 xl:grid-cols-3">
-          {landingDemo.validation.map((item) => (
+          {landingDemo.checks.map((item) => (
             <div key={item.label} className="rounded-2xl border border-edge bg-panel-2/60 p-4">
               <p className="text-2xs uppercase tracking-widest text-muted font-mono">{item.label}</p>
               <p className="mt-2 text-lg font-semibold text-primary">{item.value}</p>

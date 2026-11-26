@@ -24,14 +24,6 @@ def warmed_engine(test_engine):
     return test_engine
 
 
-@pytest.mark.skipif(
-    not __import__("docker", fromlist=[]).from_env().ping(),  # type: ignore[arg-type]
-    reason="Docker not reachable",
-) if False else lambda f: f  # skip guard is in conftest
-def _noop(f):
-    return f
-
-
 # ---------------------------------------------------------------------------
 # actual tests
 # ---------------------------------------------------------------------------

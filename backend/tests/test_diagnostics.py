@@ -23,7 +23,7 @@ def test_diagnostics_detect_seq_scan_fallback_and_row_mismatch():
         latest_metric=metric,
         latest_plan=latest_plan,
         previous_plan=prev_plan,
-        plan_json=_load("explain_seq_scan.json"),
+        plan_json=_load("explainSeqScan.json"),
     )
 
     types = {issue.diagnostic_type for issue in issues}
@@ -39,7 +39,7 @@ def test_diagnostics_detect_nested_loop_and_spill():
         latest_metric=SimpleNamespace(rows_returned=215),
         latest_plan=latest_plan,
         previous_plan=None,
-        plan_json=_load("explain_nested_loop.json"),
+        plan_json=_load("explainNestedLoop.json"),
     )
 
     assert any(issue.diagnostic_type == "nested_loop_explosion" for issue in issues)
@@ -73,7 +73,7 @@ def test_diagnostics_detect_vector_bypass():
         latest_metric=SimpleNamespace(rows_returned=10),
         latest_plan=SimpleNamespace(uses_index_scan=False, uses_seq_scan=True, actual_rows=10, estimated_rows=10),
         previous_plan=SimpleNamespace(uses_index_scan=True, uses_seq_scan=False, actual_rows=10, estimated_rows=10),
-        plan_json=_load("explain_seq_scan.json"),
+        plan_json=_load("explainSeqScan.json"),
     )
 
     assert any(issue.diagnostic_type == "vector_hnsw_bypass" for issue in issues)

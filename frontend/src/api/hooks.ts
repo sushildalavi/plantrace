@@ -16,7 +16,7 @@ export function useQueries(params?: {
   });
 }
 
-export function useQuery_(fid: string) {
+export function useQueryDetail(fid: string) {
   return useQuery({
     queryKey: ["query", fid],
     queryFn: () => api.query(fid),
@@ -116,11 +116,5 @@ export function useCollectorStatus() {
 export function usePlacementSimulation() {
   return useMutation({
     mutationFn: api.placementSimulation,
-  });
-}
-
-export function useQueryInvestigation() {
-  return useMutation({
-    mutationFn: api.queryInvestigation,
   });
 }

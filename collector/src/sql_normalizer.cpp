@@ -4,7 +4,7 @@
 #include <cctype>
 #include <regex>
 
-namespace ql {
+namespace plantrace {
 
 std::string normalize_sql(const std::string &sql) {
   if (sql.empty()) return "";
@@ -27,4 +27,4 @@ std::string normalize_sql(const std::string &sql) {
   return s;
 }
 
-} // namespace ql
+} // namespace plantrace

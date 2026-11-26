@@ -57,8 +57,7 @@ export function Reports() {
             </span>
           </h1>
           <p className="mt-2 text-sm text-secondary max-w-2xl leading-relaxed">
-            This page is a real report hub, not a placeholder. Pick a query, inspect any saved
-            report, or generate a new one from the existing backend route.
+            Pick a query, inspect its saved report, or generate a new one.
           </p>
         </div>
         <Link

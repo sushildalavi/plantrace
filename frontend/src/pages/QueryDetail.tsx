@@ -17,7 +17,7 @@ import {
   useLatestPlan,
   useMetrics,
   useRecommendations,
-  useQuery_,
+  useQueryDetail,
   useRegressions,
   useReport,
 } from "../api/hooks";
@@ -48,7 +48,7 @@ function CopyButton({ text }: { text: string }) {
 
 export function QueryDetail() {
   const { fid = "" } = useParams<{ fid: string }>();
-  const { data: detail, isLoading: dLoading } = useQuery_(fid);
+  const { data: detail, isLoading: dLoading } = useQueryDetail(fid);
   const { data: metrics = [] } = useMetrics(fid);
   const { data: plan } = useLatestPlan(fid);
   const { data: diagnostics } = useDiagnostics(fid);

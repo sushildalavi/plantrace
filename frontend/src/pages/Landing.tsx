@@ -124,7 +124,7 @@ export function Landing() {
                 severity: topRegression.severity,
                 regressionType: topRegression.regression_type,
                 message: topRegression.message,
-                confidence: 0.87,
+                confidence: null,
               }
             : landingDemo.topRegression,
         placement: landingDemo.placement,
@@ -266,7 +266,11 @@ export function Landing() {
               />
               <Panel
                 title="Regression risk"
-                value={`${preview.topRegression.severity.toUpperCase()} · ${Math.round((preview.topRegression.confidence ?? 0.91) * 100)}%`}
+                value={
+                  preview.topRegression.confidence == null
+                    ? preview.topRegression.severity.toUpperCase()
+                    : `${preview.topRegression.severity.toUpperCase()} · ${Math.round(preview.topRegression.confidence * 100)}%`
+                }
                 hint={`${preview.topRegression.regressionType} · ${preview.topRegression.message}`}
                 tone={preview.topRegression.severity === "high" ? "bad" : "warn"}
               />
@@ -442,11 +446,11 @@ export function Landing() {
 
       <Section
         icon={ShieldCheck}
-        title="Validation"
-        hint="real local checks, no invented throughput claims"
+        title="Checks"
+        hint="what the CI workflow runs"
       >
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3 p-5">
-          {landingDemo.validation.map((item) => (
+          {landingDemo.checks.map((item) => (
             <div key={item.label} className="rounded-2xl border border-edge bg-panel-2/60 p-4">
               <p className="text-2xs uppercase tracking-widest text-muted font-mono">{item.label}</p>
               <p className="mt-2 text-lg font-semibold text-primary">{item.value}</p>
@@ -457,16 +461,17 @@ export function Landing() {
 
       <Section
         icon={BarChart3}
-        title="Synthetic benchmark proof"
-        hint="local telemetry runs already checked into the repo"
+        title="Synthetic benchmark"
+        hint="historical local runs, 27 May 2026"
       >
         <div className="p-5 overflow-x-auto">
           <table className="min-w-full text-sm">
             <thead>
               <tr className="text-left text-2xs uppercase tracking-widest text-muted font-mono">
                 <th className="px-4 py-2.5 font-medium">Events</th>
-                <th className="px-4 py-2.5 font-medium">Throughput</th>
-                <th className="px-4 py-2.5 font-medium">p95</th>
+                <th className="px-4 py-2.5 font-medium">Producer rate</th>
+                <th className="px-4 py-2.5 font-medium">Drain after publish</th>
+                <th className="px-4 py-2.5 font-medium">p95 ingest latency</th>
                 <th className="px-4 py-2.5 font-medium">DLQ</th>
                 <th className="px-4 py-2.5 font-medium">Persistence failures</th>
               </tr>
@@ -475,7 +480,8 @@ export function Landing() {
               {landingDemo.benchmarkProof.map((row, i) => (
                 <tr key={row.events} className={`border-t border-edge ${i % 2 === 0 ? "bg-transparent" : "bg-panel-2/30"}`}>
                   <td className="px-4 py-3 text-primary font-mono">{row.events}</td>
-                  <td className="px-4 py-3 text-secondary">{row.throughput}</td>
+                  <td className="px-4 py-3 text-secondary">{row.producerRate}</td>
+                  <td className="px-4 py-3 text-secondary">{row.drain}</td>
                   <td className="px-4 py-3 text-secondary">{row.p95}</td>
                   <td className="px-4 py-3 text-secondary num">{row.dlq}</td>
                   <td className="px-4 py-3 text-secondary num">{row.persistenceFailures}</td>
@@ -484,7 +490,7 @@ export function Landing() {
             </tbody>
           </table>
           <p className="mt-3 text-xs text-muted">
-            Synthetic local telemetry benchmark only. These values come from the checked-in benchmark artifacts, not from Azure or a hosted cluster.
+            Synthetic telemetry on a local Docker stack, recorded before the project was renamed and not reproduced since. The result files are in the Git history.
           </p>
         </div>
       </Section>
