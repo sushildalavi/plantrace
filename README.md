@@ -98,18 +98,17 @@ make test
 make demo
 ```
 
-## Verification Snapshot
+## Verification Inventory
 
-Current checked-in proof in this branch:
+The repository currently contains:
 
-- Backend tests: 70 passed
-- Frontend build: passed
-- AI investigator eval: 12 golden cases, schema validity 1.0, evidence coverage 1.0, unsupported claim rate 0.0, recommendation relevance 1.0
-- Regression eval: 9 scenarios, precision 1.0, recall 1.0, F1 1.0
-- Placement eval: 4 scenarios, 5 algorithms, synthetic what-if only
-- Synthetic benchmark artifacts: 10K, 50K, 100K local runs plus pending 250K, 500K, and 1M presets
+- 70 backend test functions across 13 test modules; collector tests are integration tests that require Docker
+- An AI investigator evaluator with 12 golden cases
+- A regression evaluator with 9 scenarios
+- A placement evaluator with 4 synthetic scenarios and 5 algorithms
+- Benchmark presets for 10K, 100K, 250K, 500K, and 1M events
 
-Benchmark and eval outputs are written to `backend/benchmark_results/`.
+Run the commands below to produce current test, evaluation, and benchmark results. Generated output is written to `backend/benchmark_results/`, which is ignored and is not checked in as proof of a particular run.
 
 ## Screenshots
 
@@ -136,6 +135,7 @@ cd backend && python -m pytest tests -v
 cd backend && ruff check app tests
 cd frontend && npm run build
 python scripts/evaluate_query_investigator.py --provider fake
+cd backend && python ../scripts/evaluate_regression_detection.py
 python scripts/evaluate_placement.py
 python scripts/generate_benchmark_summary.py
 ```
