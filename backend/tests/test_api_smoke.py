@@ -28,10 +28,21 @@ def client(test_engine, db_url):
     db_mod.engine = create_engine(db_url, pool_pre_ping=True, future=True)
     db_mod.SessionLocal = sessionmaker(bind=db_mod.engine, autoflush=False, expire_on_commit=False)
 
+    from app.api.deps import get_db
     from app.main import app
 
+    # get_db holds the SessionLocal imported at startup, so point it at the test database.
+    def test_db():
+        db = db_mod.SessionLocal()
+        try:
+            yield db
+        finally:
+            db.close()
+
+    app.dependency_overrides[get_db] = test_db
     with TestClient(app) as c:
         yield c
+    app.dependency_overrides.clear()
 
 
 def test_health(client):
